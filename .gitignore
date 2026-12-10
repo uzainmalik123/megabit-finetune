@@ -1,0 +1,11 @@
+# local env
+.venv/
+__pycache__/
+*.pyc
+
+# raw dataset clone (git clone https://github.com/Sumama-Jameel/megabit-trajectories data/megabit-trajectories)
+data/
+
+# prep.py output (~150MB, regenerate with prep.py)
+out/
+*.zip

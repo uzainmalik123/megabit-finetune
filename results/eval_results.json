@@ -1,0 +1,58 @@
+{
+  "Qwen/Qwen2.5-Coder-1.5B-Instruct": {
+    "eval_loss": 1.6017,
+    "valid_tool_call_rate": 0.0,
+    "tool_name_match_rate": 0.0,
+    "lenient_call_rate": 0.355,
+    "lenient_name_match_rate": 0.161,
+    "prompts": 40,
+    "ref_has_call": 31,
+    "valid_call": 0,
+    "name_match": 0,
+    "lenient_call": 11,
+    "lenient_name_match": 5,
+    "nan_or_empty": 0,
+    "examples": [
+      {
+        "reference": "<tool_call>\n{\"name\": \"bash\", \"arguments\": {\"command\": \"cd /workspace && python -c \\\"\\nimport copy, pickle\\nfrom click._utils import UNSET, FLAG_NEEDS_VALUE, Sentinel\\n\\nfor s in list(Sentinel):\\n    print(s, copy.copy(s) is s, copy.deepcopy(s) is s, pickle.loads(pickle.dumps(s)) is s)\\n\\\" 2>&1 | tail -20\", \"description\": \"Verify sentinel duplication identity\"}}\n</tool_call><|im_end|>",
+        "generated": "To reproduce the issue, you can try the following steps:\n\n1. Ensure that the `UNSET` and `FLAG_NEEDS_VALUE` sentinel values are correctly defined in the `click/_utils.py` file.\n2. Verify that the `Sentinel` class is properly initialized and that it contains the expected members.\n3. Check if there are any issues with the `__copy__` method in the `Sentinel` class.\n4. Run the test again to ensure tha"
+      },
+      {
+        "reference": "<tool_call>\n{\"name\": \"bash\", \"arguments\": {\"command\": \"cd /workspace && cat > /workspace/.megabit_tmp/sent_check/probe2.py <<'EOF'\\nimport pickle\\nimport sys\\n\\nfrom mod import cli\\n\\nprint(\\\"qualname:\\\", cli.callback.__qualname__, \\\"module:\\\", cli.callback.__module__)\\nwm, parent = pickle.whichmodule(cli.callback, cli.callback.__name__)\\nprint(\\\"whichmodule:\\\", wm, parent)\\nprint(\\\"sys.modules.ge",
+        "generated": "```json\n{\n  \"name\": \"bash\",\n  \"arguments\": {\n    \"command\": \"cd /workspace && grep -n \\\"__module__\\\\|callback\\\" src/click/core.py | sed -n 1,60p\"\n  }\n}\n```<|im_end|>"
+      },
+      {
+        "reference": "<tool_call>\n{\"name\": \"bash\", \"arguments\": {\"command\": \"cd /workspace/.megabit_tmp/sent_check && PYTHONPATH=/workspace/src python -c \\\"\\nimport pickle, copy\\nimport click\\nimport mod\\nfrom click._utils import UNSET\\n\\nfor dup in (copy.copy, copy.deepcopy, lambda v: pickle.loads(pickle.dumps(v))):\\n    restored = dup(mod.cli)\\n    print(dup, restored.name, [p.name for p in restored.params], [p.defau",
+        "generated": "To fix the issue, we need to ensure that the `mod.py` file is included in the `PYTHONPATH`. Here's how you can do it:\n\n1. Create a `.env` file in the root of your project and add the following line:\n   ```\n   PYTHONPATH=/workspace/src\n   ```\n\n2. Modify the `mod.py` file to include the `PYTHONPATH` in its import statements:\n   ```python\n   import click\n   import os\n\n   @click.command()\n   @click.op"
+      }
+    ]
+  },
+  "/kaggle/input/notebooks/uzainalii/02-full-fine-tune/run/final": {
+    "eval_loss": 0.8771,
+    "valid_tool_call_rate": 0.0,
+    "tool_name_match_rate": 0.0,
+    "lenient_call_rate": 0.097,
+    "lenient_name_match_rate": 0.097,
+    "prompts": 40,
+    "ref_has_call": 31,
+    "valid_call": 0,
+    "name_match": 0,
+    "lenient_call": 3,
+    "lenient_name_match": 3,
+    "nan_or_empty": 0,
+    "examples": [
+      {
+        "reference": "<tool_call>\n{\"name\": \"bash\", \"arguments\": {\"command\": \"cd /workspace && python -c \\\"\\nimport copy, pickle\\nfrom click._utils import UNSET, FLAG_NEEDS_VALUE, Sentinel\\n\\nfor s in list(Sentinel):\\n    print(s, copy.copy(s) is s, copy.deepcopy(s) is s, pickle.loads(pickle.dumps(s)) is s)\\n\\\" 2>&1 | tail -20\", \"description\": \"Verify sentinel duplication identity\"}}\n</tool_call><|im_end|>",
+        "generated": "Now let me verify the full Command/Parameter round trip:<|im_end|>"
+      },
+      {
+        "reference": "<tool_call>\n{\"name\": \"bash\", \"arguments\": {\"command\": \"cd /workspace && cat > /workspace/.megabit_tmp/sent_check/probe2.py <<'EOF'\\nimport pickle\\nimport sys\\n\\nfrom mod import cli\\n\\nprint(\\\"qualname:\\\", cli.callback.__qualname__, \\\"module:\\\", cli.callback.__module__)\\nwm, parent = pickle.whichmodule(cli.callback, cli.callback.__name__)\\nprint(\\\"whichmodule:\\\", wm, parent)\\nprint(\\\"sys.modules.ge",
+        "generated": "<|im_end|>"
+      },
+      {
+        "reference": "<tool_call>\n{\"name\": \"bash\", \"arguments\": {\"command\": \"cd /workspace/.megabit_tmp/sent_check && PYTHONPATH=/workspace/src python -c \\\"\\nimport pickle, copy\\nimport click\\nimport mod\\nfrom click._utils import UNSET\\n\\nfor dup in (copy.copy, copy.deepcopy, lambda v: pickle.loads(pickle.dumps(v))):\\n    restored = dup(mod.cli)\\n    print(dup, restored.name, [p.name for p in restored.params], [p.defau",
+        "generated": "Now let me check `core.py` for any pickle-related issues:<|im_end|>"
+      }
+    ]
+  }
+}

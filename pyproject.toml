@@ -1,0 +1,12 @@
+[project]
+name = "megabit-finetune"
+version = "0.1.0"
+requires-python = ">=3.12"
+# Local deps are tokenizer-only (prep.py). torch, accelerate, bitsandbytes,
+# deepspeed are installed on Kaggle by the notebooks. For local GPU tests the
+# venv uses --system-site-packages so the system-wide torch is visible.
+dependencies = [
+    "huggingface-hub>=2.5.0",
+    "jinja2>=3.1.6",
+    "transformers>=5.24.1",
+]
